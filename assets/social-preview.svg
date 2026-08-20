@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1033"/>
+      <stop offset="0.55" stop-color="#251a4d"/>
+      <stop offset="1" stop-color="#3b2166"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a5cf6"/>
+      <stop offset="1" stop-color="#ff6aa8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="1090" cy="130" r="200" fill="#8a5cf6" opacity="0.18"/>
+  <circle cx="150" cy="520" r="240" fill="#ff6aa8" opacity="0.10"/>
+  <circle cx="1150" cy="520" r="140" fill="#5ca8ff" opacity="0.12"/>
+  <!-- 波形装饰 -->
+  <g stroke="url(#accent)" stroke-width="6" stroke-linecap="round" opacity="0.85">
+    <line x1="440" y1="520" x2="470" y2="520"/>
+    <line x1="490" y1="486" x2="510" y2="486"/>
+    <line x1="530" y1="454" x2="550" y2="454"/>
+    <line x1="570" y1="424" x2="590" y2="424"/>
+    <line x1="610" y1="454" x2="630" y2="454"/>
+    <line x1="650" y1="486" x2="670" y2="486"/>
+    <line x1="690" y1="520" x2="720" y2="520"/>
+    <line x1="740" y1="486" x2="760" y2="486"/>
+    <line x1="780" y1="454" x2="800" y2="454"/>
+    <line x1="820" y1="424" x2="840" y2="424"/>
+  </g>
+  <text x="640" y="240" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="88" font-weight="bold" fill="#ffffff" text-anchor="middle">🎧 音乐定制 Skill</text>
+  <text x="640" y="330" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="44" fill="#d9ccff" text-anchor="middle">把「我想要一首好听的歌」变成一首为你定制的歌</text>
+  <text x="640" y="400" font-family="Consolas, monospace" font-size="28" fill="#9f86d8" text-anchor="middle">Music Customization Skill · Claude Skill · Suno-ready · MIT</text>
+  <rect x="420" y="452" width="440" height="52" rx="26" fill="none" stroke="url(#accent)" stroke-width="2"/>
+  <text x="640" y="486" font-family="Consolas, monospace" font-size="26" fill="#e6ddff" text-anchor="middle">github.com/XN-289/music-customization-skill</text>
+</svg>

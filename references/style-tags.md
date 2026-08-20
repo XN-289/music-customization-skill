@@ -20,7 +20,7 @@ upbeat · dreamy · melancholic · energetic · calm · romantic · nostalgic ·
 
 ## 唱腔（vocal）
 
-female vocals · male vocals · child vocals · duet · choir · rap · whisper vocals · falsetto · operatic · no vocals（纯音乐，用 instrumental 参数）
+female vocals · male vocals · child vocals · duet · choir · rap · whisper vocals · falsetto · operatic · instrumental（纯音乐时用，并去掉人声类标签）
 
 ## 质感与时代（texture）
 
