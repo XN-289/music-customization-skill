@@ -5,8 +5,8 @@
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-7A5CFA)](https://www.anthropic.com/claude)
 [![works with Suno](https://img.shields.io/badge/works%20with-Suno-FF6A00)](https://suno.com)
 
-> **Turn "I want a good song" into a song made for *you*.**
-> A Claude skill that interviews you like a gentle music producer — then customizes a complete song package (theme, emotion, genre, structure, vocals) with de-AI-fied Chinese lyrics and Suno-ready style tags.
+> **Turn limited words like "make it catchy" into the song you actually meant.**
+> A Claude skill that structures natural-language intent, explores creative directions with you, then delivers a complete song package: lyrics or instrumental script, Suno-ready Style/Exclude prompts, quality gates, and iteration notes. Intent is modeled as an open set: known patterns are references, not boundaries.
 
 [中文文档](README.zh-CN.md) · [What it does](#what-it-does) · [Demo](#demo) · [Install](#install) · [How it works](#how-it-works)
 
@@ -16,20 +16,22 @@
 
 | | |
 |---|---|
-| 🎤 **Requirement clarification** | No interrogation. Scenario-first: at most one question ("who is it for, what occasion?") → 2-3 concrete direction options, each with style tags + mood + a scene + a sample lyric line |
-| ✍️ **Chinese lyrics, human-grade** | A full anti-"AI-flavor" spec: clichéd-word blacklist, 4-level imagery test, 13-rhyme color table, tone-vs-melody clash defense, lyric-melody alignment, hook design, 3-pass polishing |
-| 🎛️ **Style tags** | Genre/emotion/vocal/texture library with plain-language listening descriptions ("sounds like an 80s city night") + Chinese colloquial mappings ("赵雷那种" → `folk, acoustic`) |
-| ✅ **Quality gates** | Pre-delivery checklist, including a hard gate: never generate before the requirement is confirmed |
+| 🧭 **Intent structuring** | Separates what the user said, what the agent inferred, and what still matters. Purpose-first questioning instead of assuming the user wants an emotional ballad |
+| 🎭 **Open intent modeling** | Known patterns (narrative, meme, comedy, character, brand, short video, functional, instrumental, experiment, and so on) are accelerators; unseen needs get a bespoke intent profile and success test instead of being forced into the nearest category |
+| ✍️ **Chinese lyrics, human-grade** | For narrative and emotional songs: clichéd-word blacklist, imagery tests, 13-rhyme color table, tone-vs-melody defense, lyric-melody alignment, and 3-pass polishing. Meme, utility, and bespoke intents get fit-for-purpose standards instead of forced depth |
+| 🎛️ **Suno-ready controls** | Short tags plus detailed natural-language Style prompts, optional Exclude Styles, slider guidance, and a first-listen/iteration decision table |
+| ✅ **Intent-specific quality gates** | A hard requirement gate plus acceptance criteria derived from the user's stated use and success test |
 
 ## Why this skill
 
-- **Not a chatbot** — empathy and story-mining are means, not ends. Mining caps at 2-3 turns, then it converges to a plan. The goal is always *your song*.
+- **Not a therapist by default** — story mining is reserved for narrative/emotional work. Meme songs start from hook playability and remixability; BGM starts from use case and attention.
+- **Not a chatbot** — clarification caps at 2-3 turns and always moves toward a concrete song plan.
 - **Not a prompt pack** — distilled from 10+ open-source songwriting skills **and** validated on real Suno generations with a music PM's listening feedback.
 - **Chinese-native** — the only skill with 十三辙 rhyme colors, tone-melody clash defense, and 假国风 (fake guofeng) avoidance.
 
 ## Demo
 
-Songs produced end-to-end with this skill (real Suno generation):
+Real Suno-generation samples from the pre-v3 narrative workflow (v3 open intent modeling is not yet covered):
 
 | Song | The brief | Full chain |
 |---|---|---|
@@ -56,35 +58,44 @@ Restart the session, then just say 「帮我写一首歌」 / "I want a song abo
 ## How it works
 
 ```
-vague idea
-  → scenario-first (one question: who / what occasion?)
-  → story mining via scenes (≤ 2 turns, no prying)
-  → 2-3 direction options (tags + mood + scene + sample line)
-  → confirmed direction
-  → arrangement plan in plain language
-  → lyrics per the Chinese spec → style tags
-  → quality gates → deliverable package (title + tags + lyrics)
+natural-language idea
+  → Music Brief (intent profile / use / success / subject / format / constraints)
+  → one high-leverage question if needed
+  → 2-3 genuinely different creative directions
+  → confirmed intent and hook mechanism
+  → intent-specific lyrics or instrumental script
+  → Style (+ optional Exclude / slider guidance)
+  → intent-specific quality gates
+  → paste-ready package + Suno iteration notes
 ```
 
 ## Validation status (honest)
 
 - Distilled from 10+ open-source songwriting skills (see credits) + iterated on a music PM's real listening feedback.
+- **No-cost behavior eval**: `evals/cases.md` checks open intent modeling, bounded clarification, conflict handling, honest audio boundaries, copyright safety, and paid-generation safety without using Suno credits.
 - **3 real-generation samples** so far; the sample size is a known weakness — issues/PRs reporting real generation results are very welcome.
+- **Validation boundary**: all 3 samples are from the pre-v3 narrative/emotional workflow. `evals/generation-log.md` is ready for regression records, but v3 open intent modeling, the Hachimi case, brand-jingle and functional-music patterns, and Suno editing strategies have not yet been regression-tested with real generations.
 
 ## Structure
 
 ```
-SKILL.md                      role + rules (healer / efficiency / hard gate) + clarification + workflow
+SKILL.md                      role + intent structuring + creative exploration + hard gate + workflow
 references/
+  intent-lanes.md             Music Brief, open intent profiles, common-pattern references
   lyric-writing.md            Chinese de-AI-flavor lyric spec (read before writing any lyrics)
   scenarios.md                scenario library: novice needs → pro directions
-  style-tags.md               style tag library + genre encyclopedia
+  style-tags.md               Style tags, natural-language Style, Exclude Styles, sliders
   song-structure.md           structure specs + templates (rap / EDM / hook-first)
   chinese-style.md            guofeng: pentatonic modes / instruments / anti-fake-guofeng
   arrangement-vocal.md        arrangement & vocal knowledge
   pronunciation-quirks.md     generator pronunciation pitfalls
   quality-gates.md            pre-delivery checklist (incl. hard gate)
-  delivery-example.md         a full validated deliverable example
+  delivery-example.md         deliverable examples (validated narrative + illustrative meme)
+  suno-generation.md          Suno control surfaces, first-listen checklist, edit-vs-reroll strategy
+  suno-tools.md               optional execution adapter for Suno MCP/API environments
+evals/
+  cases.md                    no-cost behavior eval cases and global invariants
+  generation-log.md           regression template for real, user-confirmed Suno generations
 ```
 
 ## Credits (distilled from)
